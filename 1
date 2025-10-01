@@ -1,0 +1,87 @@
+class StackNode {
+    elem : Object;
+    next : StackNode;
+
+    init(e : Object, n : StackNode) : StackNode {
+        {
+            elem <- e;
+            next <- n;
+            self;
+        }
+    };
+}
+
+class Stack {
+    top : StackNode;
+
+    init() : Stack {
+        {
+            top <- null;
+            self;
+        }
+    };
+
+    push(elem : Object) : Stack {
+        {
+            top <- (new StackNode).init(elem, top);
+            self;
+        }
+    };
+
+    pop() : Object {
+        if isEmpty() then
+            abort()
+        else
+            let temp : StackNode <- top in
+            {
+                top <- temp.next;
+                temp.elem;
+            }
+        fi
+    };
+
+    peek() : Object {
+        if isEmpty() then
+            abort()
+        else
+            top.elem
+        fi
+    };
+
+    isEmpty() : Bool {
+        top = null
+    };
+
+    print() : Stack {
+        let curr : StackNode <- top in
+        {
+            while curr != null loop
+                {
+                    out_string(curr.elem.asString() ++ " ");
+                    curr <- curr.next;
+                }
+            pool;
+            out_string("\n");
+            self;
+        }
+    };
+}
+
+class Main {
+    main() : Object {
+        let s : Stack <- (new Stack).init() in
+        {
+            s.push("A");
+            s.push("B");
+            s.push("C");
+            out_string("栈元素：");
+            s.print();  // 输出：C B A 
+
+            out_string("peek元素：" ++ s.peek().asString() ++ "\n");  // 输出：C
+            out_string("pop元素：" ++ s.pop().asString() ++ "\n");    // 输出：C
+            s.print();  // 输出：B A 
+
+            out_string("栈是否为空：" ++ (if s.isEmpty() then "true" else "false") ++ "\n");  // 输出：false
+        }
+    };
+}
